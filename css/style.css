@@ -1,0 +1,179 @@
+:root {
+  --ink: #111111;
+  --muted: #6d747c;
+  --line: #e7e2d9;
+  --paper: #fbfaf7;
+  --accent: #d9512c;
+  --leaf: #1d6b55;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  letter-spacing: 0;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(251, 250, 247, .96);
+  backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.nav-link {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.btn-buy,
+.btn-sell {
+  border-radius: 0;
+  font-weight: 700;
+  padding-inline: 1.1rem;
+}
+
+.btn-buy {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn-buy:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-sell {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.btn-sell:hover {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  color: #fff;
+}
+
+.carousel-item {
+  min-height: 560px;
+  background: #222;
+}
+
+.carousel-item img {
+  height: 560px;
+  object-fit: cover;
+  filter: brightness(.62);
+}
+
+.carousel-caption {
+  right: auto;
+  left: 8%;
+  bottom: 16%;
+  text-align: left;
+  max-width: 560px;
+}
+
+.carousel-caption h1,
+.carousel-caption h2 {
+  font-size: clamp(2.4rem, 6vw, 5.3rem);
+  line-height: .95;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.carousel-caption p {
+  max-width: 34rem;
+  font-size: 1.08rem;
+}
+
+.section-kicker {
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: .78rem;
+}
+
+.category-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 36px rgba(31, 30, 28, .06);
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+}
+
+.category-card .card-body {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.category-card h3 {
+  font-weight: 850;
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .35rem .75rem;
+  font-size: .88rem;
+  color: #3c4248;
+  background: #fbfaf7;
+  margin: .15rem;
+}
+
+.price-note {
+  color: var(--leaf);
+  font-weight: 800;
+}
+
+footer {
+  background: #111;
+  color: #f8f5ef;
+}
+
+footer a {
+  color: #f8f5ef;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #ffb39e;
+}
+
+.footer-title {
+  font-weight: 800;
+  letter-spacing: .08em;
+  font-size: .9rem;
+  color: #ffb39e;
+}
+
+@media (max-width: 767.98px) {
+  .carousel-item,
+  .carousel-item img {
+    height: 520px;
+    min-height: 520px;
+  }
+
+  .carousel-caption {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 12%;
+  }
+
+  .category-card img {
+    min-height: 230px;
+  }
+}
