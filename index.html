@@ -24,6 +24,11 @@
         <div class="d-flex gap-2">
           <a class="btn btn-sell" href="#footer">SELL 我想賣</a>
           <a class="btn btn-buy" href="#categories">BUY 我想買</a>
+          <button id="open-login-btn" class="nav-login-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 6px; vertical-align: middle;">
+              <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+            </svg>跑者登入
+          </button>
         </div>
       </div>
     </div>
@@ -193,9 +198,134 @@
     </div>
   </footer>
 
+  <!-- 跑者登入彈出視窗 (Modal) -->
+  <div id="login-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <span id="close-login-btn" class="modal-close">&times;</span>
+      <h3 id="auth-title">跑者登入 / 註冊</h3>
+
+      <input type="email" id="runner-email" placeholder="輸入電子信箱">
+      <input type="password" id="runner-password" placeholder="輸入密碼 (至少6碼)">
+
+      <div class="modal-actions">
+        <button id="btn-login" class="btn-primary">登入</button>
+        <button id="btn-register" class="btn-success">註冊新帳號</button>
+      </div>
+      <button id="btn-logout" class="btn-danger" style="display:none;">登出</button>
+      <p id="user-status"></p>
+    </div>
+  </div>
+
   <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAUxj2yBQSOhJPoF0FoxDrEx9xux_css8w",
+      authDomain: "runners-outlet.firebaseapp.com",
+      projectId: "runners-outlet",
+      storageBucket: "runners-outlet.firebasestorage.app",
+      messagingSenderId: "821214309455",
+      appId: "1:821214309455:web:f7635a7c73a107a13cce3a",
+      measurementId: "G-G7B5ZSS71V"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const emailInput = document.getElementById('runner-email');
+    const passwordInput = document.getElementById('runner-password');
+    const btnLogin = document.getElementById('btn-login');
+    const btnRegister = document.getElementById('btn-register');
+    const btnLogout = document.getElementById('btn-logout');
+    const userStatus = document.getElementById('user-status');
+    const loginModal = document.getElementById('login-modal');
+    const openLoginBtn = document.getElementById('open-login-btn');
+    const closeLoginBtn = document.getElementById('close-login-btn');
+    const loginButtonHtml = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 6px; vertical-align: middle;">
+        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+      </svg>跑者登入
+    `;
+
+    if (openLoginBtn && loginModal) {
+      openLoginBtn.addEventListener('click', () => {
+        loginModal.style.display = 'flex';
+      });
+    }
+
+    if (closeLoginBtn && loginModal) {
+      closeLoginBtn.addEventListener('click', () => {
+        loginModal.style.display = 'none';
+      });
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target === loginModal) {
+        loginModal.style.display = 'none';
+      }
+    });
+
+    if (emailInput && passwordInput && btnLogin && btnRegister && btnLogout && userStatus) {
+      btnRegister.addEventListener('click', async () => {
+        const email = emailInput.value;
+        const password = passwordInput.value;
+        try {
+          await createUserWithEmailAndPassword(auth, email, password);
+          alert('歡迎加入！跑者帳號註冊成功！');
+        } catch (error) {
+          alert('註冊失敗：' + error.message);
+        }
+      });
+
+      btnLogin.addEventListener('click', async () => {
+        const email = emailInput.value;
+        const password = passwordInput.value;
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          alert('登入成功！準備好物色裝備了嗎？');
+        } catch (error) {
+          alert('登入失敗：' + error.message);
+        }
+      });
+
+      btnLogout.addEventListener('click', async () => {
+        try {
+          await signOut(auth);
+          alert('已成功登出！');
+        } catch (error) {
+          alert('登出失敗：' + error.message);
+        }
+      });
+
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          userStatus.innerText = `目前登入跑者：${user.email}`;
+          if (openLoginBtn) {
+            openLoginBtn.innerHTML = '跑者已登入';
+          }
+          if (loginModal) {
+            loginModal.style.display = 'none';
+          }
+          btnLogin.style.display = 'none';
+          btnRegister.style.display = 'none';
+          emailInput.style.display = 'none';
+          passwordInput.style.display = 'none';
+          btnLogout.style.display = 'inline-block';
+        } else {
+          userStatus.innerText = '目前未登入';
+          if (openLoginBtn) {
+            openLoginBtn.innerHTML = loginButtonHtml;
+          }
+          btnLogin.style.display = 'inline-block';
+          btnRegister.style.display = 'inline-block';
+          emailInput.style.display = 'block';
+          passwordInput.style.display = 'block';
+          btnLogout.style.display = 'none';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
-
-
-
