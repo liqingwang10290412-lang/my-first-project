@@ -4,21 +4,26 @@
 
 本專案為跑步用品二手網站首頁 UI/UX 版型，使用 Bootstrap 5 作為主要前端框架，參考 2nd STREET 首頁的簡潔分區、二手商品服務感與 BUY / SELL 導向，延伸成跑步用品主題網站。
 
-目前網站為靜態單頁，可直接以瀏覽器開啟 `index.html` 預覽，不需要後端或建置流程。
+目前網站為靜態多頁網站，可直接以瀏覽器開啟 `index.html` 預覽，不需要後端或建置流程。
 
 ## 技術架構
 
-- HTML：`index.html`
+- HTML：`index.html`、`products.html`、`product-detail.html`、`sell.html`、`login.html`
 - CSS Framework：Bootstrap 5.3.8，本地端引用
-- 自定樣式：`css/style.css`
+- 自定樣式：`css/style.css`、`css/products.css`、`css/responsive.css`
 - 圖片素材：`images/`
-- JavaScript：Bootstrap bundle，本地端引用，主要支援 navbar collapse 與 carousel
+- 商品資料：`data/products.json`
+- JavaScript：`js/main.js`、`js/products.js`、`js/sell.js` 與 Bootstrap bundle
 
 ## 資料夾結構
 
 ```text
 web2/
 ├─ index.html
+├─ products.html
+├─ product-detail.html
+├─ sell.html
+├─ login.html
 ├─ SPEC.md
 ├─ bootstrap-5.3.8-dist/
 │  ├─ css/
@@ -26,7 +31,15 @@ web2/
 │  └─ js/
 │     └─ bootstrap.bundle.min.js
 ├─ css/
-│  └─ style.css
+│  ├─ style.css
+│  ├─ products.css
+│  └─ responsive.css
+├─ js/
+│  ├─ main.js
+│  ├─ products.js
+│  └─ sell.js
+├─ data/
+│  └─ products.json
 └─ images/
    ├─ 跑鞋.jpg
    ├─ 跑步服飾.jpg
@@ -69,14 +82,24 @@ Bootstrap 必須使用本地端檔案，不使用 CDN。
 
 ### 選單
 
-導覽列使用 Bootstrap navbar，包含以下錨點連結：
+導覽列使用 Bootstrap navbar，商品分類會前往 `products.html` 並以 query string 篩選：
 
-- 跑鞋：`#shoes`
-- 跑步服飾：`#apparel`
-- 運動跑表：`#watch`
-- 補給品：`#fuel`
-- SELL 我想賣：`#footer`
-- BUY 我想買：`#categories`
+- 跑鞋：`products.html?category=shoes`
+- 跑步服飾：`products.html?category=apparel`
+- 運動跑表：`products.html?category=watch`
+- 補給品：`products.html?category=fuel`
+- SELL 我想賣：`sell.html`
+- BUY 我想買：`products.html`
+
+## 商品瀏覽頁
+
+`products.html` 讀取 `data/products.json` 並依網址的 `category` 參數顯示商品；每張商品卡片會連至 `product-detail.html?id=商品ID`。為支援直接以瀏覽器開啟靜態檔案，`js/products.js` 在 JSON 無法載入時會使用內建的相同備援資料。
+
+導覽列的搜尋框會將關鍵字帶到 `products.html?q=關鍵字`，並在商品品牌、名稱與分類中進行篩選；可與 `category` 參數同時使用。
+
+`data/products.json` 的每筆商品至少包含 `id`、`brand`、`name`、`category`、`condition`、`price` 與 `image`；跑鞋可額外提供 `type`、`size`、`mileage` 與 `location`。圖片路徑需指向 `images/` 中實際存在的檔案。
+
+`sell.html` 提供靜態商品刊登預覽流程，包含分類、商品名稱、售價、商品描述與多張照片預覽。照片使用瀏覽器本次操作的暫存 URL，不會上傳或永久儲存。
 
 ### 輪播圖
 
