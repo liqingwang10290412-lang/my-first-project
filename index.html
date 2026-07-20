@@ -1,0 +1,227 @@
+Copy Path of Active File<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Runner’s Outlet｜二手跑步裝備平台</title>
+    <meta name="description" content="專為跑者設計的二手跑步裝備平台，探索跑鞋、跑表、服飾與跑步配件。">
+    <link href="bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container py-2">
+        <a class="navbar-brand" href="index.html">RUNNER'S OUTLET</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="切換選單">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="products.html?category=shoes">跑鞋</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html?category=apparel">跑步服飾</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html?category=watch">運動跑表</a></li>
+            <li class="nav-item"><a class="nav-link" href="products.html?category=accessory">跑步配件</a></li>
+          </ul>
+          <form class="search-form" role="search">
+            <input type="search" placeholder="搜尋品牌、鞋款或裝備" aria-label="搜尋商品">
+            <button type="submit">搜尋</button>
+          </form>
+          <div class="nav-actions d-flex gap-2">
+            <a class="btn btn-sell" href="sell.html">SELL 我想賣</a>
+            <a class="btn btn-buy" href="products.html">BUY 我想買</a>
+            <a class="nav-login-btn" href="login.html">跑者登入</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <header>
+      <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第一張"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="第二張"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="第三張"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=80" class="d-block w-100" alt="跑者在田徑場起跑">
+            <div class="carousel-caption d-block">
+              <span class="section-kicker text-white">Secondhand Running Gear</span>
+              <h1 class="mt-2">讓裝備再次上路</h1>
+              <p>精選二手跑步用品，用更聰明的價格延續每一件好裝備的里程。</p>
+              <a href="products.html" class="btn btn-buy">探索商品</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/shoes.jpg" class="d-block w-100" alt="跑者穿著跑鞋在戶外跑步">
+            <div class="carousel-caption d-block">
+              <span class="section-kicker text-white">Find Your Next Gear</span>
+              <h2>找到下一雙戰鞋</h2>
+              <p>精選跑鞋、跑衣、跑表與配件，陪你迎接下一場訓練與比賽。</p>
+              <a href="products.html?category=shoes" class="btn btn-buy">查看跑鞋</a>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="https://images.unsplash.com/photo-1517931524326-bdd55a541177?auto=format&fit=crop&w=1800&q=80" class="d-block w-100" alt="城市道路上的跑者剪影">
+            <div class="carousel-caption d-block">
+              <span class="section-kicker text-white">Sell Simply</span>
+              <h2>讓每件裝備<br>再次上路</h2>
+              <p>免費刊登跑鞋、跑衣、跑表與配件，讓好裝備找到下一位跑者。</p>
+              <a href="sell.html" class="btn btn-sell bg-white">免費刊登</a>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">上一張</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">下一張</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="products-section container py-5" aria-labelledby="new-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">New Arrivals</span>
+          <h2 id="new-title">最新上架</h2>
+        </div>
+        <a href="products.html">查看全部商品 →</a>
+      </div>
+      <div class="product-grid" data-home-products aria-live="polite">
+        <div class="empty-state">商品載入中…</div>
+      </div>
+    </section>
+
+    <main class="container py-5">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Categories</span>
+          <h2>依照訓練需求挑裝備</h2>
+        </div>
+      </div>
+      <div class="category-tiles">
+        <a class="category-tile" href="products.html?category=shoes">
+          <img src="images/shoes.jpg" alt="二手跑鞋">
+          <div class="category-tile-content">
+            <span>Running Shoes</span>
+            <h3>跑鞋</h3>
+            <p>查看商品 →</p>
+          </div>
+        </a>
+        <a class="category-tile" href="products.html?category=watch">
+          <img src="images/watch.jpg" alt="二手運動跑表">
+          <div class="category-tile-content">
+            <span>GPS Watch</span>
+            <h3>運動跑表</h3>
+            <p>查看商品 →</p>
+          </div>
+        </a>
+        <a class="category-tile" href="products.html?category=apparel">
+          <img src="images/apparel.jpg" alt="二手跑步服飾">
+          <div class="category-tile-content">
+            <span>Apparel</span>
+            <h3>跑步服飾</h3>
+            <p>查看商品 →</p>
+          </div>
+        </a>
+        <a class="category-tile" href="products.html?category=accessory">
+          <img src="images/fuel.jpg" alt="跑步配件">
+          <div class="category-tile-content">
+            <span>Accessories</span>
+            <h3>跑步配件</h3>
+            <p>查看商品 →</p>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <section id="about-story" class="about-story py-5">
+      <div class="container">
+        <div class="row g-4 align-items-center mb-5">
+          <div class="col-lg-5">
+            <img src="images/apparel.jpg" alt="Runner's Outlet 品牌故事" class="about-image w-100">
+          </div>
+          <div class="col-lg-7">
+            <span class="about-kicker">OUR STORY</span>
+            <h2 class="about-title">Our Story｜我們為什麼開始</h2>
+            <p>Runner's Outlet 不是一個普通的二手交易平台，而是一個由跑者創立、為跑者打造的裝備交流平台。創始人是跑齡超過十年的跑者。</p>
+            <p>一路走來，買過許多跑鞋、跑表、跑衣與訓練裝備，也深刻體會到，每位跑者都曾遇過：「裝備很好，卻不一定適合自己。」許多仍然狀況良好的裝備，因此被閒置在家中。</p>
+            <p>Runner's Outlet 就是在這樣的經驗下誕生。</p>
+            <p>我們希望打造一個專屬跑者的二手裝備平台，讓每一件值得繼續奔跑的裝備，都能找到下一位主人，延續它的價值，也降低更多人開始跑步的門檻。</p>
+            <p>對我而言，跑步早已不是一項單純的運動，而是一種生活方式。它教會我堅持、分享與陪伴，也讓我認識了許多志同道合的朋友。希望透過 Runner's Outlet，讓更多人因為一件適合的裝備，而愛上跑步、享受跑步。</p>
+            <p>也期待，每一位來到 Runner's Outlet 的跑者，都能以真誠對待每一筆交易。</p>
+            <p>誠實分享裝備的使用里程、商品狀況與每一處使用痕跡，不只是對下一位跑者的尊重，更是跑者之間最珍貴的信任。</p>
+          </div>
+        </div>
+        <div class="about-slogan">「讓每一件裝備，都有屬於它的下一段里程。」</div>
+        <div class="row g-3">
+          <div class="col-lg-3 col-md-6">
+            <div class="values-card">
+              <div class="values-icon">❤️</div>
+              <h3>跑者創立</h3>
+              <p>十多年跑步經驗，<br>打造真正屬於跑者的平台。</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="values-card">
+              <div class="values-icon">♻️</div>
+              <h3>永續循環</h3>
+              <p>讓每一件值得奔跑的裝備，<br>繼續陪伴下一位跑者。</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="values-card">
+              <div class="values-icon">🤝</div>
+              <h3>誠信交易</h3>
+              <p>誠實描述裝備狀況，<br>建立跑者彼此的信任。</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="values-card">
+              <div class="values-icon">🏃</div>
+              <h3>陪伴更多跑者</h3>
+              <p>降低開始跑步的門檻，<br>讓更多人享受跑步的快樂。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-5 pb-4">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-5">
+            <h2 class="h4 fw-bold">RUNNER'S OUTLET</h2>
+            <p class="text-white-50">Run Again. 讓每件好裝備繼續累積里程。</p>
+            <a class="footer-youtube" href="https://www.youtube.com/@baodawang" target="_blank" rel="noopener noreferrer" aria-label="前往 RUNNER'S OUTLET YouTube 頻道" title="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/>
+              </svg>
+            </a>
+          </div>
+          <div class="col-lg-3">
+            <div class="footer-title mb-3">快速連結</div>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><a href="products.html">探索商品</a></li>
+              <li class="mb-2"><a href="sell.html">刊登裝備</a></li>
+              <li><a href="favorites.html">我的收藏</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <div class="footer-title mb-3">作品說明</div>
+            <p class="text-white-50 mb-0">本網站為二手跑步裝備平台概念與前端設計作品，目前不提供實際付款、交易或收購服務。</p>
+          </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <div class="text-white-50 small">Copyright © 2026 Runner’s Outlet.</div>
+      </div>
+    </footer>
+
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/analytics.js"></script><script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+  </body>
+</html>
