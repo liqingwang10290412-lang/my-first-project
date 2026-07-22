@@ -9,3 +9,4 @@ document.head.appendChild(googleTagScript);
 
 window.gtag('js', new Date());
 window.gtag('config', 'G-G7B5ZSS71V');
+window.gtag('config', 'AW-18338746169');
